@@ -237,12 +237,12 @@ class MainActivity : Activity() {
             typeface = Typeface.MONOSPACE
             setTextColor(Color.rgb(190, 220, 235))
             setPadding(dp(12), dp(12), dp(12), dp(12))
-            textIsSelectable = true
+            setTextIsSelectable(true)
         }
 
         outputScroll.addView(
             outputView,
-            ScrollView.LayoutParams(
+            android.widget.FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
             )
