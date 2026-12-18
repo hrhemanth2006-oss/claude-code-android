@@ -482,9 +482,9 @@ class MainActivity : Activity() {
     }
 
     private fun findSessionId(output: String): String? {
-        val uuidPattern =
-            Regex("""[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}""")
-        return uuidPattern.find(output)?.value
+        val sessionPattern =
+            Regex("""(?m)^\s*backgrounded\s*[·•]\s*([0-9a-fA-F]{8})\s*$""")
+        return sessionPattern.find(output)?.groupValues?.get(1)
     }
 
     private fun setBusy(busy: Boolean) {
